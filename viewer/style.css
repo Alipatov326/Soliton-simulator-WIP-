@@ -1,0 +1,86 @@
+* { box-sizing:border-box }
+:root {
+  --base:#090f19; --panel:#101925; --line:#263449; --muted:#9caec5;
+  --mint:#60ebc8; --white:#edf5fc; color-scheme:dark;
+  color:var(--white); background:var(--base); font:15px/1.5 "Segoe UI",system-ui,sans-serif;
+  accent-color:var(--mint);
+}
+body,h1,h2,dd,dl,p { margin:0 }
+header,main { width:min(92%,1240px); margin:auto }
+header,.brand,.bar,nav,.exports,.toolbar,.keys,.transport,.controls,.key,dl div,label { display:flex; align-items:center; gap:10px }
+header,.bar,.toolbar,.transport,dl div { justify-content:space-between }
+header { border-bottom:1px solid var(--line); padding:22px 0 }
+.brand svg,.solved::before { color:var(--mint) }
+h1 { font-size:27px; letter-spacing:-1px }
+.brand span { color:var(--muted); margin-left:9px; padding-left:18px; border-left:1px solid #38455a }
+.equation { font:italic 21px Georgia,serif; color:#c2d2e6 }
+main { padding:22px 0 42px }
+button,select,summary { font:inherit; cursor:pointer }
+button,select { border:1px solid #354459; border-radius:8px; font-size:14px; font-weight:500; padding:9px 14px; color:var(--white); background:var(--panel) }
+button:hover,select:hover { background:#1d3141 }
+button:disabled { opacity:.42; cursor:default }
+:focus-visible { outline:2px solid var(--mint); outline-offset:3px }
+nav { gap:5px }
+nav button { border:1px solid transparent; background:none; color:var(--muted) }
+nav button[aria-pressed=true] { color:var(--mint); border-color:#245047; background:#12312f }
+main>.bar { margin-bottom:20px }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:21px 26px }
+.eyebrow { font-size:11px; text-transform:uppercase; letter-spacing:.16em; font-weight:600; color:var(--muted) }
+.timestamp { font:24px/1.5 Consolas,monospace; margin-top:4px }
+.timestamp span { color:var(--muted); font-size:15px }
+.keys { gap:22px; font-size:14px }
+label,input { cursor:pointer; margin:0 }
+label { gap:7px }
+label[hidden] { display:none }
+.solved::before { content:""; display:inline-block; vertical-align:middle; width:19px; border-top:3px solid; margin-right:7px }
+#exact { accent-color:#ffc27d }
+#initial { accent-color:#b3a2ff }
+.chart { position:relative; margin:12px 0 }
+canvas { display:block; width:100% }
+#profile { height:clamp(240px,31vh,410px); cursor:crosshair }
+#probe { pointer-events:none; position:absolute; top:6px; background:#202f44; padding:6px 10px; font:13px Consolas,monospace; border-radius:6px }
+.transport { border-top:1px solid var(--line); padding-top:19px; gap:24px }
+.controls { gap:6px }
+.controls button { height:39px; min-width:39px; padding:0 11px; color:var(--muted) }
+#play { background:var(--mint); color:#052a25; font-weight:700; border:none; width:88px }
+#play:hover { background:#90f9de }
+#scrub { flex:1; min-width:60px; height:26px }
+#rate { padding:8px }
+.bottom { display:grid; grid-template-columns:1.65fr 1fr; gap:18px; margin:18px 0 }
+h2 { font-size:18px; font-weight:600; letter-spacing:-.4px }
+.key,#frame,p { font-size:13px; color:var(--muted) }
+.key { gap:7px }
+.key i { height:7px; width:80px; border-radius:4px; background:linear-gradient(to right,#16223c,#304ba6,#148daa,#51eac5,#ffe3a7) }
+#map { height:172px; margin:12px 0 4px; cursor:crosshair; touch-action:none }
+dl { margin:10px 0 14px }
+dl div { border-bottom:1px solid var(--line); padding:9px 0 }
+dt { color:#c1cfe0; font-size:14px }
+dd { font:16px Consolas,monospace; color:var(--mint) }
+details p { font-size:14px; margin-top:12px; max-width:98ch }
+@media(max-width:860px) {
+ .bottom { grid-template-columns:1fr }
+ .panel { padding:18px }
+ .exports button,nav button { font-size:13px; padding:8px }
+ .brand span { display:none }
+}
+@media(max-width:620px) {
+ header { padding:14px 0 }
+ h1 { font-size:22px }
+ .equation { font-size:16px }
+ .brand svg { width:33px }
+ main { padding-top:12px }
+ main>.bar { flex-wrap:wrap; margin-bottom:12px }
+ nav,.exports { width:100%; gap:4px }
+ nav button,.exports button { flex:1; padding:7px 4px; font-size:12px }
+ .panel { padding:14px 12px }
+ .toolbar { flex-wrap:wrap }
+ .keys { gap:14px; font-size:13px }
+ .timestamp { font-size:20px }
+ .transport { gap:10px; flex-wrap:wrap; padding-top:8px }
+ #scrub { order:-1; flex-basis:100% }
+ #profile { height:216px }
+ h2 { font-size:16px }
+ .bottom { gap:12px; margin:12px 0 }
+ .key i { width:46px }
+ .stats dd { font-size:14px }
+}

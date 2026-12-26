@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Soliton · KdV simulator</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="46" height="32" viewBox="0 0 46 32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <path d="M0 21 C15 21 12 3 20 3 S24 21 35 21 H46"/>
+      <path opacity=".5" d="M0 27 H13 C26 27 21 12 30 12 S33 27 46 27"/>
+    </svg>
+    <h1>Soliton</h1><span>KdV simulator</span>
+  </div>
+  <div class="equation">u<sub>t</sub> + 6u u<sub>x</sub> + u<sub>xxx</sub> = 0</div>
+</header>
+<main>
+  <div class="bar">
+    <nav id="experiments" aria-label="Select an experiment"></nav>
+    <div class="exports"><button id="png">Save plot</button><button id="csv">Frame CSV ↓</button></div>
+  </div>
+  <section class="panel">
+    <div class="toolbar">
+      <div><div class="eyebrow">Wave profile · u(x, t)</div><div class="timestamp">t = <output id="time"></output> <span id="duration"></span></div></div>
+      <div class="keys">
+        <span class="solved">Solution</span>
+        <label><input type="checkbox" id="initial">Initial</label>
+        <label id="compare"><input type="checkbox" id="exact">Exact</label>
+      </div>
+    </div>
+    <div class="chart">
+      <canvas id="profile" aria-label="Wave amplitude as a function of position"></canvas>
+      <output id="probe" hidden></output>
+    </div>
+    <div class="transport">
+      <div class="controls">
+        <button id="back" aria-label="Previous frame" title="Previous frame">❮</button>
+        <button id="play">Play</button>
+        <button id="next" aria-label="Next frame" title="Next frame">❯</button>
+      </div>
+      <input id="scrub" aria-label="Simulation time" type="range" min="0" value="0">
+      <select id="rate" aria-label="Playback speed">
+        <option value=".25">0.25×</option><option value=".5">0.5×</option>
+        <option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+      </select>
+    </div>
+  </section>
+  <div class="bottom">
+    <section class="panel map">
+      <div class="bar"><h2>Space–time diagram</h2><span class="key">Low <i></i> High</span></div>
+      <canvas id="map" aria-label="Amplitude heat map. Select a row to jump to that time."></canvas>
+      <p>Position runs across the page, time runs down. Select a row to inspect that moment.</p>
+    </section>
+    <section class="panel stats">
+      <div class="bar"><h2>Diagnostics</h2><span id="frame"></span></div>
+      <dl>
+        <div><dt>Peak amplitude</dt><dd id="peak"></dd></div>
+        <div><dt>Mass ∫u dx</dt><dd id="mass"></dd></div>
+        <div><dt>Relative drift in ∫u² dx</dt><dd id="drift"></dd></div>
+        <div><dt id="errLabel">Max |u − exact|</dt><dd id="error"></dd></div>
+      </dl>
+      <p id="summary"></p>
+    </section>
+  </div>
+  <details class="panel">
+    <summary>Experiment settings and keyboard controls</summary>
+    <p id="parameters"></p>
+    <p>The Python solver computes all frames on a periodic grid. The curve and heat map use the same data. Diagnostics describe the selected frame. Drift is relative to the initial squared norm. The exact comparison, where available, uses a solution on the whole real line.</p>
+    <p>Press Space to play or pause. Use ← and → to step, Home to restart and End to jump to the final frame. Hover over the wave to inspect a sample.</p>
+  </details>
+</main>
+<script type="application/json" id="data">/* RUNS */</script>
+<script>/* VIEWER */</script>
+</body>
+</html>
